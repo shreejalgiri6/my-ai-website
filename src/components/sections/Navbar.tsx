@@ -1,18 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
-const LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Robotics", href: "#robotics" },
-  { label: "Work", href: "#work" },
-  { label: "Contact", href: "#contact" },
+const SECTION_LINKS = [
+  { label: "About", href: "about" },
+  { label: "Skills", href: "skills" },
+  { label: "Robotics", href: "robotics" },
+  { label: "Work", href: "work" },
 ];
 
 export default function Navbar() {
-  const [active, setActive] = useState("#about");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [active, setActive] = useState("about");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,15 +24,17 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sections = LINKS.map((l) => document.querySelector(l.href)).filter(
-      Boolean
-    ) as Element[];
+    if (!isHome) return () => window.removeEventListener("scroll", onScroll);
+
+    const sections = SECTION_LINKS.map((l) =>
+      document.getElementById(l.href)
+    ).filter(Boolean) as Element[];
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
+            setActive(entry.target.id);
           }
         });
       },
@@ -42,7 +46,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
-  }, []);
+  }, [isHome]);
 
   return (
     <header
@@ -54,7 +58,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a
-          href="#top"
+          href={isHome ? "#top" : "/"}
           className="font-mono text-sm font-medium tracking-tight text-foreground"
           data-cursor-hover
         >
@@ -62,19 +66,19 @@ export default function Navbar() {
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {LINKS.map((link) => (
+          {SECTION_LINKS.map((link) => (
             <li key={link.href} className="relative">
               <a
-                href={link.href}
+                href={isHome ? `#${link.href}` : `/#${link.href}`}
                 data-cursor-hover
                 className={`relative block px-4 py-2 text-sm transition-colors ${
-                  active === link.href
+                  isHome && active === link.href
                     ? "text-foreground"
                     : "text-foreground-soft hover:text-foreground"
                 }`}
               >
                 {link.label}
-                {active === link.href && (
+                {isHome && active === link.href && (
                   <motion.span
                     layoutId="nav-indicator"
                     className="absolute inset-x-2 -bottom-0.5 h-[2px] rounded-full bg-circuit-bright"
@@ -84,10 +88,23 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li className="relative">
+            <a
+              href="/creative"
+              data-cursor-hover
+              className={`relative block px-4 py-2 text-sm transition-colors ${
+                pathname === "/creative"
+                  ? "text-foreground"
+                  : "text-foreground-soft hover:text-foreground"
+              }`}
+            >
+              Creative
+            </a>
+          </li>
         </ul>
 
         <a
-          href="#contact"
+          href="/contact"
           data-cursor-hover
           className="rounded-full border border-line px-4 py-2 text-xs font-medium tracking-wide text-foreground transition-colors hover:border-circuit-bright hover:text-circuit md:text-sm"
         >

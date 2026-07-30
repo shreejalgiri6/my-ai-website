@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import Cursor from "@/components/ui/Cursor";
+import Navbar from "@/components/sections/Navbar";
+import Footer from "@/components/sections/Footer";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -101,7 +103,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <Cursor />
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

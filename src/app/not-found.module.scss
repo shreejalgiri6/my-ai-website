@@ -1,0 +1,28 @@
+$glitch-duration: 2.4s;
+
+@keyframes glitch-shift {
+  0%,
+  92%,
+  100% {
+    transform: translate(0, 0);
+  }
+  93% {
+    transform: translate(-2px, 1px);
+  }
+  95% {
+    transform: translate(2px, -1px);
+  }
+  97% {
+    transform: translate(-1px, 0);
+  }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  animation: glitch-shift $glitch-duration infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
