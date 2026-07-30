@@ -34,7 +34,7 @@ export default function Projects() {
             Selected directions
           </h2>
           <p className="mt-5 max-w-lg text-foreground-soft">
-            Case studies are being finalized — here&apos;s the shape of what&apos;s
+            Case studies are being finalized. Here&apos;s the shape of what&apos;s
             coming.
           </p>
         </Reveal>

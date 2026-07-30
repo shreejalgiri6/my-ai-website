@@ -9,7 +9,7 @@ type Node = {
   vy: number;
 };
 
-export default function CircuitField() {
+export default function CircuitField({ density = 1 }: { density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -21,6 +21,19 @@ export default function CircuitField() {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
+    let isVisible = true;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = isVisible;
+        isVisible = entry.isIntersecting;
+        if (isVisible && !wasVisible && !reduceMotion) {
+          frame = requestAnimationFrame(draw);
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
 
     let width = 0;
     let height = 0;
@@ -41,7 +54,10 @@ export default function CircuitField() {
       canvasEl.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(70, Math.floor((width * height) / 16000));
+      const count = Math.min(
+        70,
+        Math.floor((width * height * density) / 16000)
+      );
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -106,7 +122,7 @@ export default function CircuitField() {
         ctx.fill();
       }
 
-      frame = requestAnimationFrame(draw);
+      if (isVisible) frame = requestAnimationFrame(draw);
     }
 
     resize();
@@ -123,11 +139,12 @@ export default function CircuitField() {
 
     return () => {
       cancelAnimationFrame(frame);
+      io.disconnect();
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("mousemove", handleMouseMove);
       canvas.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, []);
+  }, [density]);
 
   return (
     <canvas

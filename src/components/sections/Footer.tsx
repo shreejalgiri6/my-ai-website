@@ -4,7 +4,7 @@ const SOCIALS = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
   },
-  { label: "Email", href: "mailto:hello@shreejalgiri.com.np" },
+  { label: "Email", href: "mailto:info@shreejalgiri.com.np" },
 ];
 
 export default function Footer() {

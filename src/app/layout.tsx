@@ -22,11 +22,11 @@ const SITE_URL = "https://shreejalgiri.com.np";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Shreejalgiri — Video Editor, Graphic Designer & Robotics Enthusiast",
+    default: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
     template: "%s | Shreejalgiri",
   },
   description:
-    "Portfolio of Shreejalgiri — a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+    "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
   keywords: [
     "Shreejalgiri",
     "Shreejal Giri",
@@ -44,16 +44,16 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Shreejalgiri",
-    title: "Shreejalgiri — Video Editor, Graphic Designer & Robotics Enthusiast",
+    title: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
     description:
-      "Portfolio of Shreejalgiri — a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+      "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shreejalgiri — Video Editor, Graphic Designer & Robotics Enthusiast",
+    title: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
     description:
-      "Portfolio of Shreejalgiri — a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+      "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
   },
   robots: {
     index: true,
@@ -81,7 +81,7 @@ const personJsonLd = {
   ],
   description:
     "Video editor and graphic designer with a strong interest in robotics and mechatronics.",
-  email: "hello@shreejalgiri.com.np",
+  email: "info@shreejalgiri.com.np",
   sameAs: [
     "https://github.com/shreejalgiri6",
     "https://www.linkedin.com/in/shreejal-giri-309b02390/",

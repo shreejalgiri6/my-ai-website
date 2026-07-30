@@ -1,31 +1,36 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import CircuitField from "@/components/ui/CircuitField";
 import RoleCycler from "@/components/ui/RoleCycler";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const canvasY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
   return (
     <section
       id="top"
+      ref={sectionRef}
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-line px-6 pt-28 pb-16"
     >
-      <div className="absolute inset-0 opacity-70">
+      <motion.div style={{ y: canvasY }} className="absolute inset-0 opacity-70">
         <CircuitField />
-      </div>
+      </motion.div>
 
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-
-      <div className="relative mx-auto w-full max-w-6xl">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative mx-auto w-full max-w-6xl"
+      >
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -53,7 +58,7 @@ export default function Hero() {
           className="mt-8 max-w-xl text-lg text-foreground-soft sm:text-xl"
         >
           <p>
-            I&apos;m a <RoleCycler /> — building sharp visuals by day and
+            I&apos;m a <RoleCycler />, building sharp visuals by day and
             reverse-engineering how things move by night.
           </p>
         </motion.div>
@@ -84,7 +89,7 @@ export default function Hero() {
             </span>
           </MagneticButton>
         </motion.div>
-      </div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0 }}

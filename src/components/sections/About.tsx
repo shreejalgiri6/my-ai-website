@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/ui/Reveal";
+import LiveStatus from "@/components/ui/LiveStatus";
 
 const TERMINAL_LINES = [
   { prompt: "whoami", output: "Shreejalgiri" },
@@ -19,17 +20,15 @@ export default function About() {
     <section id="about" className="border-b border-line px-6 py-28 sm:py-36">
       <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
         <Reveal>
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-circuit">
-            01 / About
-          </span>
+          <LiveStatus />
           <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
             Part storyteller,
             <br />
             part engineer.
           </h2>
           <p className="mt-6 max-w-md text-foreground-soft">
-            I move between the timeline and the breadboard — cutting footage
-            and shaping visuals in one window, wiring up small mechanical
+            I move between the timeline and the breadboard, cutting footage
+            and shaping visuals in one window, then wiring up small mechanical
             ideas in the next. Robotics and mechatronics taught me to think in
             systems; design taught me to think in feeling. This site sits at
             that intersection.
