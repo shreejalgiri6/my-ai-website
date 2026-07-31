@@ -5,7 +5,7 @@ import Reveal from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Social",
   description:
-    "Every place you can find Shreejal Giri (Shreejalgiri) online: GitHub, LinkedIn, email, and the main portfolio.",
+    "Every place you can find Shreejal Giri (Shreejalgiri) online: GitHub, LinkedIn, X, Instagram, email, and the main portfolio.",
   alternates: { canonical: "https://shreejalgiri.com.np/social" },
 };
 
@@ -28,6 +28,20 @@ const LINKS = [
     label: "LinkedIn",
     value: "linkedin.com/in/shreejal-giri",
     href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
+    icon: Link2,
+    external: true,
+  },
+  {
+    label: "X",
+    value: "x.com/shreejal66",
+    href: "https://x.com/shreejal66",
+    icon: Link2,
+    external: true,
+  },
+  {
+    label: "Instagram",
+    value: "instagram.com/shreejalgiri",
+    href: "https://www.instagram.com/shreejalgiri/",
     icon: Link2,
     external: true,
   },

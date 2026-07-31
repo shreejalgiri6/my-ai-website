@@ -20,12 +20,13 @@ const SKILL_GROUPS = [
   {
     icon: Palette,
     title: "Graphic Design",
-    blurb: "Systems-first visual design",
+    blurb: "Systems-first visual design, from identity to print-ready output",
     skills: [
       { name: "Brand & identity design", level: 85 },
       { name: "Layout & typography", level: 88 },
       { name: "Illustration & icon systems", level: 72 },
       { name: "UI visual design", level: 78 },
+      { name: "Print & packaging design", level: 70 },
     ],
   },
   {
@@ -47,7 +48,9 @@ const TAGS = [
   "DaVinci Resolve",
   "Photoshop",
   "Illustrator",
+  "InDesign",
   "Figma",
+  "Brand Systems",
   "Arduino",
   "Servo Control",
   "Sensor Networks",

@@ -33,6 +33,20 @@ const CHANNELS = [
     icon: Link2,
     me: true,
   },
+  {
+    label: "X",
+    value: "@shreejal66",
+    href: "https://x.com/shreejal66",
+    icon: Link2,
+    me: true,
+  },
+  {
+    label: "Instagram",
+    value: "@shreejalgiri",
+    href: "https://www.instagram.com/shreejalgiri/",
+    icon: Link2,
+    me: true,
+  },
 ];
 
 export default function ContactPage() {

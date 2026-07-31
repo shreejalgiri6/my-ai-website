@@ -6,6 +6,7 @@ import Scene1MediaBin from "./scenes/Scene1MediaBin";
 import Scene2VideoEdit from "./scenes/Scene2VideoEdit";
 import Scene3Razor from "./scenes/Scene3Razor";
 import Scene4GraphicDesign from "./scenes/Scene4GraphicDesign";
+import SceneKineticStatement from "./scenes/SceneKineticStatement";
 import Scene5Multicam from "./scenes/Scene5Multicam";
 import Scene6Robotics from "./scenes/Scene6Robotics";
 import Scene7Render from "./scenes/Scene7Render";
@@ -22,6 +23,7 @@ export default function PlayheadExperience() {
         <Scene2VideoEdit />
         <Scene3Razor />
         <Scene4GraphicDesign />
+        <SceneKineticStatement />
         <Scene5Multicam />
         <Scene6Robotics />
         <Scene7Render />

@@ -9,8 +9,11 @@ import styles from "../playhead.module.scss";
 const KEYFRAME_COPY = [
   "Design is editing before there is footage yet.",
   "Every logo is a keyframe: one shape holding as much intent as it can.",
+  "Identity systems built in Illustrator and Figma, then taken all the way to print-ready output in InDesign.",
   "Brand systems, poster series, title sequences and motion graphics built for other people's timelines.",
 ];
+
+const KEYFRAME_POSITIONS = [0.05, 0.32, 0.6, 0.88];
 
 export default function Scene4GraphicDesign() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -31,7 +34,7 @@ export default function Scene4GraphicDesign() {
       }
 
       const pathId = isMobile ? "#easeCurveMobile" : "#easeCurve";
-      const pinDistance = isMobile ? 120 : 170;
+      const pinDistance = isMobile ? 150 : 210;
 
       ScrollTrigger.getById("scene4")?.kill();
       const tl = gsap.timeline({
@@ -52,13 +55,13 @@ export default function Scene4GraphicDesign() {
 
       tl.to(".scene4-wheel", { rotation: 180, ease: "none" }, 0);
 
-      [0.05, 0.5, 0.9].forEach((pos, i) => {
+      KEYFRAME_POSITIONS.forEach((pos, i) => {
         ScrollTrigger.getById(`scene4-kf${i}`)?.kill();
         ScrollTrigger.create({
           id: `scene4-kf${i}`,
           trigger: sectionRef.current,
           start: `top+=${pos * pinDistance}% top`,
-          end: `top+=${(pos + 0.3) * pinDistance}% top`,
+          end: `top+=${(pos + 0.22) * pinDistance}% top`,
           onToggle: (self) => {
             if (self.isActive) setActive(i);
           },
@@ -89,7 +92,7 @@ export default function Scene4GraphicDesign() {
               d="M20,180 C20,100 20,100 20,20"
               opacity="0"
             />
-            {[0.05, 0.5, 0.9].map((t, i) => (
+            {KEYFRAME_POSITIONS.map((t, i) => (
               <circle
                 key={i}
                 cx={20 + t * 440}
@@ -114,6 +117,10 @@ export default function Scene4GraphicDesign() {
             {KEYFRAME_COPY[active]}
           </p>
         </div>
+
+        <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-foreground-soft">
+          Illustrator · InDesign · Figma · Brand Systems · Print &amp; Packaging
+        </p>
       </div>
     </section>
   );

@@ -2,16 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./playhead.module.scss";
 
 const TOTAL_FRAMES = 11106; // 00:07:42:18 at 24fps
 
 const TRACK_SEGMENTS = [
-  { key: "video", from: 230 / 1390, to: 420 / 1390, cls: styles.segVideo },
-  { key: "design", from: 510 / 1390, to: 680 / 1390, cls: styles.segDesign },
-  { key: "robotics", from: 820 / 1390, to: 1010 / 1390, cls: styles.segRobotics },
+  { key: "video", from: 230 / 1500, to: 420 / 1500, cls: styles.segVideo },
+  { key: "design", from: 510 / 1500, to: 720 / 1500, cls: styles.segDesign },
+  { key: "robotics", from: 930 / 1500, to: 1120 / 1500, cls: styles.segRobotics },
 ];
 
 function formatTimecode(progress: number) {
@@ -40,45 +38,61 @@ export default function PlayheadBar({
 
   useEffect(() => {
     if (!active) return;
-    gsap.registerPlugin(ScrollTrigger);
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const ctx = gsap.context(() => {
+    if (reduceMotion) {
+      if (timecodeRef.current) timecodeRef.current.textContent = "00:00:00:00";
+      return;
+    }
+
+    // Driven by the real document scroll ratio rather than a ScrollTrigger
+    // "bottom bottom" measurement, since #playhead-root itself contains
+    // other pinned ScrollTriggers: measuring a wrapper's bottom while its
+    // own children are still resolving their pin-spacer heights is a known
+    // circular-measurement trap that under-reports total scroll length.
+    let raf = 0;
+
+    function update() {
+      raf = 0;
       const root = document.getElementById(rootId);
       if (!root) return;
+      const maxScroll = Math.max(
+        root.scrollHeight + root.offsetTop - window.innerHeight,
+        1
+      );
+      const p = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
 
-      const st = ScrollTrigger.create({
-        trigger: root,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: reduceMotion ? false : 0.2,
-        onUpdate: (self) => {
-          const p = self.progress;
-          if (timecodeRef.current) {
-            timecodeRef.current.textContent = formatTimecode(p);
-          }
-          if (fillRef.current) {
-            fillRef.current.style.width = `${p * 100}%`;
-          }
-          if (dotRef.current) {
-            dotRef.current.style.left = `${p * 100}%`;
-          }
-          if (containerRef.current) {
-            containerRef.current.classList.toggle(styles.docked, p >= 0.995);
-          }
-        },
-      });
-
-      if (reduceMotion) {
-        st.disable();
-        if (timecodeRef.current) timecodeRef.current.textContent = "00:00:00:00";
+      if (timecodeRef.current) {
+        timecodeRef.current.textContent = formatTimecode(p);
       }
-    });
+      if (fillRef.current) {
+        fillRef.current.style.width = `${p * 100}%`;
+      }
+      if (dotRef.current) {
+        dotRef.current.style.left = `${p * 100}%`;
+      }
+      if (containerRef.current) {
+        containerRef.current.classList.toggle(styles.docked, p >= 0.995);
+      }
+    }
 
-    return () => ctx.revert();
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [rootId, active]);
 
   return (

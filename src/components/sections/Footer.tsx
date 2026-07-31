@@ -9,6 +9,12 @@ const SOCIALS = [
     href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
     me: true,
   },
+  { label: "X", href: "https://x.com/shreejal66", me: true },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/shreejalgiri/",
+    me: true,
+  },
   { label: "Email", href: "mailto:info@shreejalgiri.com.np", me: false },
   { label: "Social", href: "/social", me: false },
 ];

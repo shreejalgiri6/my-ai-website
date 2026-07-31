@@ -98,6 +98,8 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/shreejalgiri6",
     "https://www.linkedin.com/in/shreejal-giri-309b02390/",
+    "https://x.com/shreejal66",
+    "https://www.instagram.com/shreejalgiri/",
   ],
 };
 
