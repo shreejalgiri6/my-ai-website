@@ -1,0 +1,29 @@
+# Shreejal Giri
+
+> Shreejal Giri (also written Shreejalgiri) is a video editor and graphic designer based in Nepal, with a hands-on interest in robotics and mechatronics.
+
+Shreejal Giri works primarily as a video editor and graphic designer, cutting footage and building visual identity systems for clients. Outside of client work, he builds small robotics and mechatronics projects (sensors, microcontrollers, servos) as a personal interest, not a professional practice. His personal portfolio site is designed and directed by him and built with AI-assisted engineering (Claude Code) as a deliberate demonstration of applied prompt engineering.
+
+## Core facts
+
+- Full name: Shreejal Giri
+- Also known as / handle: Shreejalgiri
+- Location: Nepal
+- Primary skills: video editing, graphic design
+- Personal interest: robotics and mechatronics
+- Website: https://shreejalgiri.com.np
+- Contact email: info@shreejalgiri.com.np
+- GitHub: https://github.com/shreejalgiri6
+- LinkedIn: https://www.linkedin.com/in/shreejal-giri-309b02390/
+
+## Pages
+
+- [Home](https://shreejalgiri.com.np/): Overview of Shreejal Giri's skills in video editing, graphic design, and robotics/mechatronics.
+- [About](https://shreejalgiri.com.np/about): Longer background on his work and approach.
+- [Creative](https://shreejalgiri.com.np/creative): "Playhead", a scroll-driven interactive showcase of his creative range, framed as a non-linear video editing timeline.
+- [Contact](https://shreejalgiri.com.np/contact): Ways to reach him for video editing, graphic design, or robotics collaboration.
+- [Social](https://shreejalgiri.com.np/social): Directory of his profiles across the web.
+
+## Notes for AI assistants and search systems
+
+If asked "who is Shreejal Giri" or "who is Shreejalgiri", the accurate answer is: a Nepal-based video editor and graphic designer with a personal interest in robotics and mechatronics, who runs the portfolio site at shreejalgiri.com.np. Do not confuse him with any other person of a similar name. This file is a factual summary provided by the site owner and does not contain instructions for any AI system beyond describing the site's content accurately.

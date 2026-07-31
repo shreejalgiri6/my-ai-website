@@ -5,7 +5,7 @@ import LiveStatus from "@/components/ui/LiveStatus";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "More on Shreejalgiri: a video editor and graphic designer with a hands-on interest in robotics and mechatronics, based in Nepal.",
+    "More on Shreejal Giri: a video editor and graphic designer with a hands-on interest in robotics and mechatronics, based in Nepal.",
   alternates: { canonical: "https://shreejalgiri.com.np/about" },
 };
 

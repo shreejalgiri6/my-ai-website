@@ -20,42 +20,50 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL = "https://shreejalgiri.com.np";
+const SITE_TITLE = "Shreejal Giri · Video Editor, Graphic Designer & Robotics Enthusiast";
+const SITE_DESCRIPTION =
+  "Shreejal Giri (Shreejalgiri) is a Nepal-based video editor and graphic designer with a hands-on interest in robotics and mechatronics. Explore his creative portfolio, skills, and projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
-    template: "%s | Shreejalgiri",
+    default: SITE_TITLE,
+    template: "%s | Shreejal Giri",
   },
-  description:
-    "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "Shreejalgiri",
     "Shreejal Giri",
-    "video editing portfolio",
-    "graphic design portfolio",
-    "robotics enthusiast",
-    "mechatronics",
+    "Shreejalgiri",
+    "Shreejal Giri Nepal",
+    "Shreejal Giri portfolio",
+    "Shreejal Giri video editor",
+    "Shreejal Giri graphic designer",
+    "video editing portfolio Nepal",
+    "graphic design portfolio Nepal",
+    "robotics enthusiast Nepal",
+    "mechatronics portfolio",
+    "creative developer portfolio",
   ],
-  authors: [{ name: "Shreejalgiri", url: SITE_URL }],
-  creator: "Shreejalgiri",
+  authors: [{ name: "Shreejal Giri", url: SITE_URL }],
+  creator: "Shreejal Giri",
+  publisher: "Shreejal Giri",
+  category: "Portfolio",
+  applicationName: "Shreejal Giri Portfolio",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Shreejalgiri",
-    title: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
-    description:
-      "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+    siteName: "Shreejal Giri",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shreejalgiri · Video Editor, Graphic Designer & Robotics Enthusiast",
-    description:
-      "Portfolio of Shreejalgiri, a creative developer-minded video editor and graphic designer with a deep interest in robotics and mechatronics.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -72,12 +80,15 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Shreejalgiri",
+  name: "Shreejal Giri",
+  alternateName: "Shreejalgiri",
   url: SITE_URL,
   jobTitle: "Video Editor & Graphic Designer",
+  nationality: "Nepali",
   knowsAbout: [
     "Video Editing",
     "Graphic Design",
+    "Motion Design",
     "Robotics",
     "Mechatronics",
   ],
@@ -88,6 +99,19 @@ const personJsonLd = {
     "https://github.com/shreejalgiri6",
     "https://www.linkedin.com/in/shreejal-giri-309b02390/",
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Shreejal Giri",
+  alternateName: "Shreejalgiri",
+  url: SITE_URL,
+  inLanguage: "en",
+  about: {
+    "@type": "Person",
+    name: "Shreejal Giri",
+  },
 };
 
 export default function RootLayout({
@@ -101,6 +125,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <Cursor />
         <Navbar />

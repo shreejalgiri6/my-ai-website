@@ -7,7 +7,7 @@ import CircuitField from "@/components/ui/CircuitField";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Shreejalgiri for video editing, graphic design, or robotics collaboration.",
+    "Get in touch with Shreejal Giri for video editing, graphic design, or robotics collaboration.",
   alternates: { canonical: "https://shreejalgiri.com.np/contact" },
 };
 
@@ -17,18 +17,21 @@ const CHANNELS = [
     value: "info@shreejalgiri.com.np",
     href: "mailto:info@shreejalgiri.com.np",
     icon: Mail,
+    me: false,
   },
   {
     label: "GitHub",
     value: "github.com/shreejalgiri6",
     href: "https://github.com/shreejalgiri6",
     icon: Link2,
+    me: true,
   },
   {
     label: "LinkedIn",
     value: "shreejal-giri",
     href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
     icon: Link2,
+    me: true,
   },
 ];
 
@@ -60,7 +63,9 @@ export default function ContactPage() {
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel={
                   channel.href.startsWith("http")
-                    ? "noopener noreferrer"
+                    ? channel.me
+                      ? "me noopener noreferrer"
+                      : "noopener noreferrer"
                     : undefined
                 }
                 className="group flex items-center justify-between gap-6 py-6 transition-colors"

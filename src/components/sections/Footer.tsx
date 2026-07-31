@@ -1,14 +1,23 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/shreejalgiri6" },
+  { label: "GitHub", href: "https://github.com/shreejalgiri6", me: true },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
+    me: true,
   },
-  { label: "Email", href: "mailto:info@shreejalgiri.com.np" },
+  { label: "Email", href: "mailto:info@shreejalgiri.com.np", me: false },
+  { label: "Social", href: "/social", me: false },
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+
+  if (pathname === "/creative") return null;
 
   return (
     <footer className="px-6 py-12">
@@ -35,7 +44,13 @@ export default function Footer() {
               href={social.href}
               data-cursor-hover
               target={social.href.startsWith("http") ? "_blank" : undefined}
-              rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              rel={
+                social.href.startsWith("http")
+                  ? social.me
+                    ? "me noopener noreferrer"
+                    : "noopener noreferrer"
+                  : undefined
+              }
               className="text-sm text-foreground-soft transition-colors hover:text-foreground"
             >
               {social.label}
@@ -45,7 +60,7 @@ export default function Footer() {
       </div>
 
       <p className="mx-auto mt-10 max-w-6xl text-xs text-foreground-soft">
-        © {year} Shreejalgiri. All rights reserved.
+        © {year} Shreejal Giri. All rights reserved.
       </p>
     </footer>
   );

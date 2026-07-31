@@ -1,0 +1,452 @@
+$track-video: var(--circuit-bright);
+$track-design: var(--signal-bright);
+$track-robotics: var(--foreground-soft);
+
+// ---------- Playhead bar ----------
+.playheadBar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--foreground-soft);
+
+  @media (min-width: 768px) {
+    height: 40px;
+  }
+}
+
+.timecode {
+  flex-shrink: 0;
+  color: var(--foreground);
+  font-weight: 500;
+  min-width: 9ch;
+}
+
+.ruler {
+  position: relative;
+  display: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
+.rulerFill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 0%;
+  background: linear-gradient(to right, #{$track-video}, #{$track-design});
+  border-radius: inherit;
+}
+
+.rulerSegments {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.segVideo,
+.segDesign,
+.segRobotics {
+  height: 100%;
+}
+.segVideo {
+  background: color-mix(in srgb, #{$track-video} 55%, transparent);
+}
+.segDesign {
+  background: color-mix(in srgb, #{$track-design} 55%, transparent);
+}
+.segRobotics {
+  background: transparent;
+  border-inline: 1px dashed #{$track-robotics};
+}
+
+.playheadDot {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--foreground);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px var(--background);
+}
+
+.docked {
+  color: var(--signal-bright);
+}
+
+// ---------- Shared scene primitives ----------
+.scene {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
+  max-width: 72rem;
+  height: 100%;
+  padding-inline: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+// ---------- Scene 0: New Project ----------
+.settingsPanel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  color: var(--foreground-soft);
+  max-width: 30rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+.settingsField {
+  clip-path: inset(0 0 0 0);
+}
+
+.wordmarkSvg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+.wordmarkPath {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.4;
+}
+
+// ---------- Scene 1: Media Bin ----------
+.binGrid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.binIcon {
+  position: relative;
+}
+
+.tracks {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trackLane {
+  position: relative;
+  height: 46px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.clipBlock {
+  position: absolute;
+  inset-block: 4px;
+  left: 12px;
+  width: 0px;
+  border-radius: 0.3rem;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.clipVideo {
+  background: color-mix(in srgb, #{$track-video} 35%, var(--surface));
+  border: 1px solid #{$track-video};
+}
+.clipDesign {
+  background: color-mix(in srgb, #{$track-design} 35%, var(--surface));
+  border: 1px solid #{$track-design};
+}
+.clipRobotics {
+  background: var(--surface);
+  border: 1px dashed #{$track-robotics};
+}
+
+// ---------- Scene 2: V1 Video Edit ----------
+.filmstripViewport {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 2rem;
+}
+
+.filmstrip {
+  display: flex;
+  width: max-content;
+}
+
+.frame {
+  width: 220px;
+  height: 130px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waveCanvas {
+  width: 100%;
+  height: 90px;
+  margin-top: 1rem;
+  display: block;
+}
+
+.cutCardStack {
+  position: relative;
+  height: 4.5rem;
+  margin-top: 1.5rem;
+}
+
+.cutCard {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-size: 1.25rem;
+  color: var(--foreground);
+}
+
+// ---------- Scene 3: The Razor ----------
+.razorStage {
+  position: absolute;
+  inset: 0;
+}
+
+.bladeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bladePath {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 2;
+}
+
+.splitPanel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splitTop {
+  clip-path: polygon(0 0, 100% 0, 100% 48%, 0 52%);
+}
+.splitBottom {
+  clip-path: polygon(0 52%, 100% 48%, 100% 100%, 0 100%);
+}
+
+// ---------- Scene 4: V2 Graphic Design ----------
+.easeCurveSvg {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.easeCurvePath {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.easeDot {
+  fill: var(--circuit-bright);
+}
+
+.colorWheel {
+  width: 8rem;
+  height: 8rem;
+}
+
+// ---------- Scene 5: Multicam ----------
+.monitorGroup {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.monitorBezel {
+  fill: var(--surface);
+  stroke: var(--foreground-soft);
+  stroke-width: 1.5;
+}
+
+.circuitTrace {
+  fill: none;
+  stroke: var(--circuit-bright);
+  stroke-width: 1.5;
+}
+
+// ---------- Scene 6: Robotics arm ----------
+.armSvg {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  overflow: visible;
+}
+
+.armSegment {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+.armLine {
+  stroke: var(--foreground);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.scopeCanvas {
+  width: 100%;
+  height: 70px;
+  display: block;
+}
+
+// ---------- Scene 7: Render ----------
+.bands {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.band {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  position: relative;
+}
+
+.bandFillVideo,
+.bandFillDesign,
+.bandFillRobotics,
+.bandFillMaster {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.bandFillVideo {
+  background: #{$track-video};
+}
+.bandFillDesign {
+  background: #{$track-design};
+}
+.bandFillRobotics {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--foreground-soft),
+    var(--foreground-soft) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+.bandFillMaster {
+  background: linear-gradient(to right, #{$track-video}, #{$track-design});
+  opacity: 0;
+}
+
+// ---------- Scene 8: Exports ----------
+.exportGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.exportTile {
+  position: relative;
+  grid-column: span 6;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1.25rem;
+  opacity: 0;
+
+  @media (min-width: 640px) {
+    &:nth-child(1) {
+      grid-column: span 4;
+    }
+    &:nth-child(2) {
+      grid-column: span 2;
+    }
+    &:nth-child(3) {
+      grid-column: span 3;
+    }
+    &:nth-child(4) {
+      grid-column: span 3;
+    }
+    &:nth-child(5) {
+      grid-column: span 6;
+    }
+  }
+}
+
+// ---------- Scene 9: End of Timeline ----------
+.loopSvg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.loopPath {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip,
+  .colorWheel {
+    animation: none !important;
+  }
+}
