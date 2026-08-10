@@ -1,21 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { SITE_URL, SITE_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 
 const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/shreejalgiri6", me: true },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
-    me: true,
-  },
-  { label: "X", href: "https://x.com/shreejal66", me: true },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/shreejalgiri/",
-    me: true,
-  },
-  { label: "Email", href: "mailto:info@shreejalgiri.com.np", me: false },
+  { label: "GitHub", href: SOCIAL_LINKS.github, me: true },
+  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, me: true },
+  { label: "X", href: SOCIAL_LINKS.x, me: true },
+  { label: "Instagram", href: SOCIAL_LINKS.instagram, me: true },
+  { label: "Email", href: `mailto:${SITE_EMAIL}`, me: false },
   { label: "Social", href: "/social", me: false },
 ];
 
@@ -33,10 +26,11 @@ export default function Footer() {
             shreejalgiri<span className="text-signal-bright">.dev</span>
           </p>
           <p className="mt-2 max-w-xs text-sm text-foreground-soft">
-            Video editing · Graphic design · Robotics &amp; mechatronics
+            Video editing · Graphic design · Motion design · Robotics &amp;
+            mechatronics
           </p>
           <a
-            href="https://shreejalgiri.com.np"
+            href={SITE_URL}
             className="mt-3 inline-block font-mono text-xs text-circuit hover:text-circuit-bright"
           >
             shreejalgiri.com.np

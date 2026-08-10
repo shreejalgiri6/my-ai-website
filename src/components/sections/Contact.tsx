@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import MagneticButton from "@/components/ui/MagneticButton";
 import CircuitField from "@/components/ui/CircuitField";
+import { SITE_EMAIL } from "@/lib/site";
 
 export default function Contact() {
   return (
@@ -25,7 +26,7 @@ export default function Contact() {
         <Reveal delay={0.15}>
           <div className="mt-10 flex justify-center">
             <MagneticButton
-              href="mailto:info@shreejalgiri.com.np"
+              href={`mailto:${SITE_EMAIL}`}
               className="cursor-pointer"
             >
               <span

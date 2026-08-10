@@ -3,6 +3,7 @@ import { Poppins, JetBrains_Mono } from "next/font/google";
 import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import { SITE_URL, SITE_NAME, SITE_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -19,10 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://shreejalgiri.com.np";
-const SITE_TITLE = "Shreejal Giri · Video Editor, Graphic Designer & Robotics Enthusiast";
+const SITE_TITLE = "Shreejal Giri | Video Editor & Graphic Designer in Nepal";
 const SITE_DESCRIPTION =
-  "Shreejal Giri (Shreejalgiri) is a Nepal-based video editor and graphic designer with a hands-on interest in robotics and mechatronics. Explore his creative portfolio, skills, and projects.";
+  "Shreejal Giri is a video editor, graphic designer, and motion designer based in Nepal. Explore his portfolio, skills, and creative work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,19 +34,21 @@ export const metadata: Metadata = {
   keywords: [
     "Shreejal Giri",
     "Shreejalgiri",
-    "Shreejal Giri Nepal",
     "Shreejal Giri portfolio",
+    "Shreejal Giri Nepal",
     "Shreejal Giri video editor",
     "Shreejal Giri graphic designer",
-    "video editing portfolio Nepal",
-    "graphic design portfolio Nepal",
+    "video editor in Nepal",
+    "graphic designer in Nepal",
+    "motion designer Nepal",
+    "freelance video editor Nepal",
+    "motion graphics designer Nepal",
     "robotics enthusiast Nepal",
     "mechatronics portfolio",
-    "creative developer portfolio",
   ],
-  authors: [{ name: "Shreejal Giri", url: SITE_URL }],
-  creator: "Shreejal Giri",
-  publisher: "Shreejal Giri",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   category: "Portfolio",
   applicationName: "Shreejal Giri Portfolio",
   alternates: {
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Shreejal Giri",
+    siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     locale: "en_US",
@@ -80,39 +82,39 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Shreejal Giri",
+  name: SITE_NAME,
   alternateName: "Shreejalgiri",
   url: SITE_URL,
-  jobTitle: "Video Editor & Graphic Designer",
+  jobTitle: "Video Editor, Graphic Designer & Motion Designer",
   nationality: "Nepali",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "NP",
+  },
   knowsAbout: [
     "Video Editing",
     "Graphic Design",
     "Motion Design",
+    "Motion Graphics",
     "Robotics",
     "Mechatronics",
   ],
   description:
-    "Video editor and graphic designer with a strong interest in robotics and mechatronics.",
-  email: "info@shreejalgiri.com.np",
-  sameAs: [
-    "https://github.com/shreejalgiri6",
-    "https://www.linkedin.com/in/shreejal-giri-309b02390/",
-    "https://x.com/shreejal66",
-    "https://www.instagram.com/shreejalgiri/",
-  ],
+    "Video editor, graphic designer, and motion designer based in Nepal, with a hands-on interest in robotics and mechatronics.",
+  email: SITE_EMAIL,
+  sameAs: Object.values(SOCIAL_LINKS),
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Shreejal Giri",
+  name: SITE_NAME,
   alternateName: "Shreejalgiri",
   url: SITE_URL,
   inLanguage: "en",
   about: {
     "@type": "Person",
-    name: "Shreejal Giri",
+    name: SITE_NAME,
   },
 };
 

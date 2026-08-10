@@ -1,33 +1,68 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/ui/Reveal";
 import LiveStatus from "@/components/ui/LiveStatus";
+import { SITE_URL } from "@/lib/site";
+
+const TITLE = "About";
+const FULL_TITLE = "About Shreejal Giri";
+const DESCRIPTION =
+  "More on Shreejal Giri: a video editor, graphic designer, and motion designer based in Nepal, with a hands-on interest in robotics and mechatronics.";
+const PAGE_URL = `${SITE_URL}/about`;
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "More on Shreejal Giri: a video editor and graphic designer with a hands-on interest in robotics and mechatronics, based in Nepal.",
-  alternates: { canonical: "https://shreejalgiri.com.np/about" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "profile",
+    url: PAGE_URL,
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "About", item: PAGE_URL },
+  ],
 };
 
 export default function AboutPage() {
   return (
     <main className="flex-1 px-6 py-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <LiveStatus />
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
             The long version.
+            <span className="sr-only">
+              {" "}
+              About Shreejal Giri, video editor, graphic designer, and motion
+              designer based in Nepal.
+            </span>
           </h1>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 space-y-6 text-lg leading-relaxed text-foreground-soft">
+          <article className="mt-10 space-y-6 text-lg leading-relaxed text-foreground-soft">
             <p>
-              I&apos;m Shreejal, a video editor and graphic designer based in
-              Nepal. Most of my working hours go into timelines and layouts:
-              cutting footage into something that actually holds attention,
-              and building visual systems that feel considered rather than
-              decorative.
+              I&apos;m Shreejal, a video editor, graphic designer, and motion
+              designer based in Nepal. Most of my working hours go into
+              timelines and layouts: cutting footage into something that
+              actually holds attention, and building visual systems that feel
+              considered rather than decorative.
             </p>
             <p>
               Outside client work, I spend a lot of time with robotics and
@@ -48,7 +83,7 @@ export default function AboutPage() {
               particle field behind the hero and the scroll-linked
               animations throughout, is hand-built.
             </p>
-          </div>
+          </article>
         </Reveal>
       </div>
     </main>

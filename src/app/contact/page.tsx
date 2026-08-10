@@ -3,55 +3,85 @@ import { ArrowUpRight, Link2, Mail } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import MagneticButton from "@/components/ui/MagneticButton";
 import CircuitField from "@/components/ui/CircuitField";
+import { SITE_URL, SITE_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+
+const TITLE = "Contact";
+const FULL_TITLE = "Contact Shreejal Giri";
+const DESCRIPTION =
+  "Get in touch with Shreejal Giri, a video editor, graphic designer, and motion designer in Nepal, for video editing, graphic design, or robotics collaboration.";
+const PAGE_URL = `${SITE_URL}/contact`;
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Shreejal Giri for video editing, graphic design, or robotics collaboration.",
-  alternates: { canonical: "https://shreejalgiri.com.np/contact" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "website",
+    url: PAGE_URL,
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 const CHANNELS = [
   {
     label: "Email",
-    value: "info@shreejalgiri.com.np",
-    href: "mailto:info@shreejalgiri.com.np",
+    value: SITE_EMAIL,
+    href: `mailto:${SITE_EMAIL}`,
     icon: Mail,
     me: false,
   },
   {
     label: "GitHub",
     value: "github.com/shreejalgiri6",
-    href: "https://github.com/shreejalgiri6",
+    href: SOCIAL_LINKS.github,
     icon: Link2,
     me: true,
   },
   {
     label: "LinkedIn",
     value: "shreejal-giri",
-    href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
+    href: SOCIAL_LINKS.linkedin,
     icon: Link2,
     me: true,
   },
   {
     label: "X",
     value: "@shreejal66",
-    href: "https://x.com/shreejal66",
+    href: SOCIAL_LINKS.x,
     icon: Link2,
     me: true,
   },
   {
     label: "Instagram",
     value: "@shreejalgiri",
-    href: "https://www.instagram.com/shreejalgiri/",
+    href: SOCIAL_LINKS.instagram,
     icon: Link2,
     me: true,
   },
 ];
 
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Contact", item: PAGE_URL },
+  ],
+};
+
 export default function ContactPage() {
   return (
     <main className="relative flex-1 overflow-hidden px-6 py-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="absolute inset-0 opacity-50">
         <CircuitField density={0.5} />
       </div>
@@ -68,7 +98,7 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-14 divide-y divide-line border-y border-line">
+          <nav aria-label="Contact channels" className="mt-14 divide-y divide-line border-y border-line">
             {CHANNELS.map((channel) => (
               <a
                 key={channel.label}
@@ -101,15 +131,12 @@ export default function ContactPage() {
                 <ArrowUpRight className="h-5 w-5 text-foreground-soft transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-circuit" />
               </a>
             ))}
-          </div>
+          </nav>
         </Reveal>
 
         <Reveal delay={0.25}>
           <div className="mt-14 flex justify-start">
-            <MagneticButton
-              href="mailto:info@shreejalgiri.com.np"
-              className="cursor-pointer"
-            >
+            <MagneticButton href={`mailto:${SITE_EMAIL}`} className="cursor-pointer">
               <span
                 data-cursor-hover
                 className="group flex items-center gap-3 rounded-full bg-foreground px-8 py-4 text-base font-medium text-background transition-colors"

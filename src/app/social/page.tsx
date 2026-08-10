@@ -1,54 +1,71 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Link2, Mail } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { SITE_URL, SITE_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+
+const TITLE = "Social";
+const FULL_TITLE = "Shreejal Giri: Social & Portfolio Links";
+const DESCRIPTION =
+  "Every place you can find Shreejal Giri online: GitHub, LinkedIn, X, Instagram, email, and the main portfolio.";
+const PAGE_URL = `${SITE_URL}/social`;
 
 export const metadata: Metadata = {
-  title: "Social",
-  description:
-    "Every place you can find Shreejal Giri (Shreejalgiri) online: GitHub, LinkedIn, X, Instagram, email, and the main portfolio.",
-  alternates: { canonical: "https://shreejalgiri.com.np/social" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "website",
+    url: PAGE_URL,
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: FULL_TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 const LINKS = [
   {
     label: "Portfolio",
     value: "shreejalgiri.com.np",
-    href: "https://shreejalgiri.com.np",
+    href: SITE_URL,
     icon: Link2,
     external: false,
   },
   {
     label: "GitHub",
     value: "github.com/shreejalgiri6",
-    href: "https://github.com/shreejalgiri6",
+    href: SOCIAL_LINKS.github,
     icon: Link2,
     external: true,
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/shreejal-giri",
-    href: "https://www.linkedin.com/in/shreejal-giri-309b02390/",
+    href: SOCIAL_LINKS.linkedin,
     icon: Link2,
     external: true,
   },
   {
     label: "X",
     value: "x.com/shreejal66",
-    href: "https://x.com/shreejal66",
+    href: SOCIAL_LINKS.x,
     icon: Link2,
     external: true,
   },
   {
     label: "Instagram",
     value: "instagram.com/shreejalgiri",
-    href: "https://www.instagram.com/shreejalgiri/",
+    href: SOCIAL_LINKS.instagram,
     icon: Link2,
     external: true,
   },
   {
     label: "Email",
-    value: "info@shreejalgiri.com.np",
-    href: "mailto:info@shreejalgiri.com.np",
+    value: SITE_EMAIL,
+    href: `mailto:${SITE_EMAIL}`,
     icon: Mail,
     external: false,
   },
@@ -58,18 +75,8 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://shreejalgiri.com.np",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Social",
-      item: "https://shreejalgiri.com.np/social",
-    },
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Social", item: PAGE_URL },
   ],
 };
 
@@ -95,7 +102,7 @@ export default function SocialPage() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-14 divide-y divide-line border-y border-line">
+          <nav aria-label="Social and portfolio links" className="mt-14 divide-y divide-line border-y border-line">
             {LINKS.map((link) => (
               <a
                 key={link.label}
@@ -122,7 +129,7 @@ export default function SocialPage() {
                 <ArrowUpRight className="h-5 w-5 text-foreground-soft transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-circuit" />
               </a>
             ))}
-          </div>
+          </nav>
         </Reveal>
       </div>
     </main>

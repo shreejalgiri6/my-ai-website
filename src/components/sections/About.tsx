@@ -4,10 +4,14 @@ import Reveal from "@/components/ui/Reveal";
 import LiveStatus from "@/components/ui/LiveStatus";
 
 const TERMINAL_LINES = [
-  { prompt: "whoami", output: "Shreejalgiri" },
+  { prompt: "whoami", output: "Shreejal Giri" },
   {
     prompt: "cat focus.txt",
-    output: "video editing · graphic design · robotics · mechatronics",
+    output: "video editing · graphic design · motion design · robotics",
+  },
+  {
+    prompt: "echo $LOCATION",
+    output: "Nepal",
   },
   {
     prompt: "echo $APPROACH",
@@ -27,11 +31,13 @@ export default function About() {
             part engineer.
           </h2>
           <p className="mt-6 max-w-md text-foreground-soft">
-            I move between the timeline and the breadboard, cutting footage
-            and shaping visuals in one window, then wiring up small mechanical
-            ideas in the next. Robotics and mechatronics taught me to think in
-            systems; design taught me to think in feeling. This site sits at
-            that intersection.
+            I&apos;m Shreejal Giri, a video editor, graphic designer, and
+            motion designer working out of Nepal. I move between the
+            timeline and the breadboard, cutting footage and shaping
+            visuals in one window, then wiring up small mechanical ideas
+            in the next. Robotics and mechatronics taught me to think in
+            systems; design taught me to think in feeling. This site sits
+            at that intersection.
           </p>
         </Reveal>
 

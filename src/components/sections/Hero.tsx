@@ -49,6 +49,10 @@ export default function Hero() {
           Shreejal
           <br />
           <span className="text-foreground-soft">Giri</span>
+          <span className="sr-only">
+            {" "}
+            : Video Editor, Graphic Designer &amp; Motion Designer in Nepal
+          </span>
         </motion.h1>
 
         <motion.div

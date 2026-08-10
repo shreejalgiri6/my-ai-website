@@ -2,7 +2,7 @@
 
 The personal portfolio of **Shreejal Giri**: video editor, graphic designer, and a robotics & mechatronics tinkerer on the side.
 
-Live at [shreejalgiri.com.np](https://shreejalgiri.com.np)
+Live at [www.shreejalgiri.com.np](https://www.shreejalgiri.com.np)
 
 No stock photos, no template gradients. Just typography, motion, and a canvas particle field doing the talking.
 
@@ -36,3 +36,5 @@ Open [http://localhost:3000](http://localhost:3000).
 - Email: [info@shreejalgiri.com.np](mailto:info@shreejalgiri.com.np)
 - GitHub: [github.com/shreejalgiri6](https://github.com/shreejalgiri6)
 - LinkedIn: [linkedin.com/in/shreejal-giri-309b02390](https://www.linkedin.com/in/shreejal-giri-309b02390/)
+- X: [x.com/shreejal66](https://x.com/shreejal66)
+- Instagram: [instagram.com/shreejalgiri](https://www.instagram.com/shreejalgiri/)

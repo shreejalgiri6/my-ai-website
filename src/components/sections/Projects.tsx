@@ -42,8 +42,9 @@ export default function Projects() {
         <RevealGroup className="mt-16 divide-y divide-line border-y border-line">
           {PROJECTS.map((project) => (
             <RevealItem key={project.title}>
-              <div
+              <article
                 data-cursor-hover
+                aria-label={`${project.title} (${project.tag})`}
                 className="group flex flex-col gap-3 py-8 transition-colors sm:flex-row sm:items-center sm:justify-between sm:py-10"
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
@@ -60,7 +61,7 @@ export default function Projects() {
                   </p>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-foreground-soft transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-circuit" />
                 </div>
-              </div>
+              </article>
             </RevealItem>
           ))}
         </RevealGroup>
